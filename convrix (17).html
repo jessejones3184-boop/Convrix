@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Convrix — AI-Powered Creative Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --z50:#fafafa;--z100:#f4f4f5;--z200:#e4e4e7;--z300:#d4d4d8;
+  --z400:#a1a1aa;--z500:#71717a;--z600:#52525b;--z700:#3f3f46;
+  --z800:#27272a;--z900:#18181b;--z950:#09090b;
+  --em4:#34d399;--am4:#fbbf24;--re4:#f87171;
+}
+body{font-family:'Geist',system-ui,sans-serif;background:var(--z950);color:var(--z100);min-height:100vh;overflow-x:hidden;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.wrap-md{max-width:900px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+header{position:fixed;top:0;left:0;right:0;z-index:40;padding:16px}
+.navbar{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 24px;border-radius:9999px;background:rgba(24,24,27,0.7);border:1px solid rgba(63,63,70,0.5);backdrop-filter:blur(12px)}
+.nav-logo{font-size:1.125rem;font-weight:600;color:var(--z100)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{padding:6px 16px;border-radius:9999px;font-size:.875rem;color:var(--z400);transition:color .2s}
+.nav-link:hover{color:var(--z100)}
+.nav-login{margin-left:8px;padding:6px 16px;border-radius:9999px;font-size:.875rem;color:var(--z400);transition:color .2s}
+.nav-login:hover{color:var(--z100)}
+.nav-cta{margin-left:4px;padding:6px 16px;border-radius:9999px;font-size:.875rem;background:var(--z100);color:var(--z900);font-weight:500;transition:background .2s}
+.nav-cta:hover{background:var(--z200)}
+.nav-hamburger{display:none;padding:8px;color:var(--z400)}
+.mobile-menu{display:none;flex-direction:column;position:fixed;top:80px;left:0;right:0;z-index:39;background:rgba(24,24,27,.97);border-bottom:1px solid var(--z800);padding:16px 24px;gap:4px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:10px 0;font-size:1rem;color:var(--z400);border-bottom:1px solid rgba(63,63,70,.4)}
+.mobile-menu a:last-child{border-bottom:none;color:var(--z100);font-weight:500}
+@media(max-width:767px){.nav-links,.nav-login,.nav-cta{display:none}.nav-hamburger{display:block}}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px 24px 80px;text-align:center;position:relative}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(24,24,27,.5),transparent);pointer-events:none}
+.hero-inner{position:relative;z-index:1;max-width:896px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:9999px;background:rgba(24,24,27,.8);border:1px solid var(--z800);font-size:.875rem;color:var(--z400);margin-bottom:32px}
+.badge-icon{width:16px;height:16px;fill:var(--am4);stroke:var(--am4)}
+.hero-h1{font-size:clamp(2.5rem,7vw,4.5rem);font-weight:700;letter-spacing:-0.04em;line-height:1.05;margin-bottom:24px}
+.hero-h1 .l1{color:var(--z100);display:block}
+.hero-h1 .l2{display:block;background:linear-gradient(to right,var(--z500),var(--z300),var(--z500));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:clamp(1rem,2vw,1.25rem);color:var(--z500);max-width:640px;margin:0 auto 40px;line-height:1.7}
+.upload-zone{max-width:512px;margin:0 auto 24px;padding:32px;border-radius:16px;border:2px dashed var(--z700);background:rgba(24,24,27,.5);cursor:pointer;transition:all .3s}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--z500);background:rgba(39,39,42,.3)}
+.upload-icon-box{width:56px;height:56px;border-radius:16px;background:var(--z800);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.upload-icon-box svg{width:28px;height:28px;stroke:var(--z400);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.upload-ttl{color:var(--z300);font-weight:500;margin-bottom:4px}
+.upload-sub-txt{font-size:.875rem;color:var(--z500)}
+.upload-types{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px;flex-wrap:wrap}
+.utype{display:flex;align-items:center;gap:6px;color:var(--z600);font-size:.75rem}
+.utype svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fileIn{display:none}
+.hero-btns{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;margin-bottom:16px}
+@media(min-width:640px){.hero-btns{flex-direction:row}}
+.btn-main{display:inline-flex;align-items:center;justify-content:center;padding:12px 28px;border-radius:12px;font-size:.9375rem;font-weight:600;background:var(--z100);color:var(--z900);transition:all .2s}
+.btn-main:hover{background:var(--z200);transform:translateY(-1px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;font-size:.875rem;font-weight:500;color:var(--z400);transition:color .2s}
+.btn-ghost:hover{color:var(--z100)}
+.btn-ghost svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.btn-ghost:hover svg{transform:translateX(4px)}
+.hero-note{font-size:.875rem;color:var(--z600);margin-bottom:48px}
+.trust{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.avatars{display:flex}
+.av{width:40px;height:40px;border-radius:50%;border:2px solid var(--z950);object-fit:cover;margin-left:-12px;transition:transform .2s}
+.av:first-child{margin-left:0}
+.av:hover{transform:translateY(-4px);z-index:10;position:relative}
+.trust-div{width:1px;height:32px;background:var(--z800)}
+.stars{display:flex;align-items:center;gap:3px;margin-bottom:3px}
+.stars svg{width:16px;height:16px;fill:#FACC15;stroke:#FACC15;stroke-width:1}
+.star-num{font-size:.875rem;color:var(--z400);font-weight:500;margin-left:4px}
+.trust-txt{font-size:.875rem;color:var(--z500)}
+.trust-txt strong{color:var(--z300);font-weight:500}
+
+/* SECTIONS */
+.section{padding:96px 24px}
+.section.alt{background:rgba(24,24,27,.2)}
+.sec-label{font-size:.875rem;font-weight:500;color:var(--z500);text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
+.sec-title{font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;color:var(--z100);margin-bottom:16px;letter-spacing:-0.02em;line-height:1.1}
+.sec-sub{color:var(--z500);max-width:512px;margin:0 auto;line-height:1.7}
+.sec-head{text-align:center;margin-bottom:64px}
+
+/* HOW IT WORKS */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.step{padding:32px;border-radius:16px;background:rgba(24,24,27,.5);border:1px solid rgba(63,63,70,.5);transition:all .3s;position:relative;opacity:0;transform:translateY(20px)}
+.step.on{opacity:1;transform:translateY(0);transition:opacity .5s,transform .5s}
+.step:hover{border-color:rgba(63,63,70,.8);background:rgba(24,24,27,.8)}
+.step-num{position:absolute;top:-12px;left:-12px;width:32px;height:32px;border-radius:50%;background:var(--z800);border:1px solid var(--z700);display:flex;align-items:center;justify-content:center;font-size:.875rem;font-weight:700;color:var(--z300)}
+.step-ico{width:56px;height:56px;border-radius:16px;background:var(--z800);display:flex;align-items:center;justify-content:center;margin-bottom:24px;transition:background .3s}
+.step:hover .step-ico{background:rgba(63,63,70,.8)}
+.step-ico svg{width:28px;height:28px;stroke:var(--z400);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.step:hover .step-ico svg{stroke:var(--z200)}
+.step-ttl{font-size:1.25rem;font-weight:600;color:var(--z100);margin-bottom:12px}
+.step-desc{color:var(--z500);line-height:1.7}
+
+/* FEATURES */
+.feats{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:768px){.feats{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.feats{grid-template-columns:repeat(3,1fr)}}
+.feat{border-radius:16px;border:1px solid rgba(63,63,70,.5);background:rgba(24,24,27,.5);padding:24px;transition:all .3s;opacity:0;transform:translateY(16px)}
+.feat.on{opacity:1;transform:translateY(0);transition:opacity .5s,transform .5s,border-color .3s}
+.feat:hover{border-color:rgba(63,63,70,.8)}
+.feat-ico{width:48px;height:48px;border-radius:12px;background:var(--z800);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.feat-ico svg{width:24px;height:24px;stroke:var(--z400);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.feat:hover .feat-ico svg{stroke:var(--z200)}
+.feat-ttl{font-size:1.125rem;font-weight:600;color:var(--z100);margin-bottom:8px}
+.feat-desc{font-size:.875rem;color:var(--z500);line-height:1.6;margin-bottom:16px}
+.feat-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:9999px;background:rgba(63,63,70,.5);border:1px solid rgba(63,63,70,.5)}
+.feat-pill svg{width:14px;height:14px;stroke:var(--em4);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feat-pill span{font-size:.75rem;color:var(--z400)}
+
+/* REPORT PREVIEW */
+.rp-section{margin-top:80px}
+.rp-head{text-align:center;margin-bottom:48px}
+.rp-wrap{position:relative;border-radius:16px;border:1px solid rgba(63,63,70,.5);background:rgba(24,24,27,.5);padding:32px;overflow:hidden}
+.rp-overlay{position:absolute;inset:0;backdrop-filter:blur(4px);background:rgba(9,9,11,.3);z-index:10;display:flex;align-items:center;justify-content:center}
+.rp-btn{padding:12px 24px;border-radius:9999px;background:var(--z100);color:var(--z900);font-weight:500;font-size:.875rem;transition:all .2s}
+.rp-btn:hover{background:var(--z200);transform:scale(1.03)}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:24px}
+@media(min-width:768px){.metrics{grid-template-columns:repeat(4,1fr)}}
+.metric{padding:16px;border-radius:12px;background:rgba(39,39,42,.5);border:1px solid rgba(63,63,70,.5)}
+.metric-lbl{font-size:.75rem;color:var(--z500);margin-bottom:4px}
+.metric-val{font-size:1.5rem;font-weight:700}
+.metric-val.am{color:var(--am4)}.metric-val.re{color:var(--re4)}.metric-val.em{color:var(--em4)}
+.rp-panels{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:768px){.rp-panels{grid-template-columns:repeat(2,1fr)}}
+.rp-panel{padding:16px;border-radius:12px;background:rgba(39,39,42,.5);border:1px solid rgba(63,63,70,.5)}
+.rp-panel-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.rp-panel-head svg{width:16px;height:16px;stroke:var(--z400);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rp-panel-head span{font-size:.875rem;font-weight:500;color:var(--z300)}
+.rp-items{display:flex;flex-direction:column;gap:8px}
+.rp-item{display:flex;align-items:center;gap:8px}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dot.am{background:var(--am4)}.dot.em{background:var(--em4)}
+.rp-item span{font-size:.75rem;color:var(--z500)}
+
+/* TESTIMONIALS */
+.testi-badge{display:inline-block;border:1px solid var(--z800);padding:6px 16px;border-radius:9999px;font-size:.875rem;color:var(--z400);margin-bottom:24px}
+.testi-cols{display:flex;justify-content:center;gap:24px;max-height:740px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent,black 25%,black 75%,transparent);mask-image:linear-gradient(to bottom,transparent,black 25%,black 75%,transparent)}
+.tcol{display:flex;flex-direction:column;gap:24px;flex-shrink:0;width:280px}
+.tcol.md{display:none}.tcol.lg{display:none}
+@media(min-width:768px){.tcol.md{display:flex}}
+@media(min-width:1024px){.tcol.lg{display:flex}}
+.ttrack{display:flex;flex-direction:column;gap:24px;animation:tup 15s linear infinite}
+.ttrack.s19{animation-duration:19s}.ttrack.s17{animation-duration:17s}
+.tcard{padding:20px;border-radius:16px;background:rgba(24,24,27,.8);border:1px solid var(--z800);flex-shrink:0}
+.tcard-txt{font-size:.875rem;color:var(--z400);line-height:1.6;margin-bottom:16px}
+.tcard-auth{display:flex;align-items:center;gap:10px}
+.tcard-av{width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.tcard-name{font-size:.875rem;font-weight:600;color:var(--z100)}
+.tcard-role{font-size:.75rem;color:var(--z500)}
+.testi-disc{text-align:center;font-size:.75rem;color:var(--z600);margin-top:32px}
+.logo-row{margin-top:64px;padding-top:64px;border-top:1px solid rgba(63,63,70,.5)}
+.logo-row-lbl{text-align:center;font-size:.875rem;color:var(--z500);margin-bottom:32px}
+.logo-scroll-outer{overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,black 20%,black 80%,transparent);mask-image:linear-gradient(to right,transparent,black 20%,black 80%,transparent)}
+.logo-scroll-inner{display:flex;gap:64px;animation:lscroll 20s linear infinite;white-space:nowrap}
+.logo-item{font-size:1.25rem;font-weight:600;color:var(--z700);flex-shrink:0}
+
+/* PRICING */
+.pricing-grid{display:grid;gap:24px;grid-template-columns:1fr}
+@media(min-width:768px){.pricing-grid{grid-template-columns:repeat(3,1fr)}}
+.plan{padding:32px;border-radius:16px;border:1px solid rgba(63,63,70,.5);background:rgba(24,24,27,.5);display:flex;flex-direction:column;opacity:0;transform:translateY(16px)}
+.plan.on{opacity:1;transform:translateY(0);transition:opacity .5s,transform .5s}
+.plan.hi{background:var(--z100);border-color:var(--z100)}
+.plan-name{font-size:1.25rem;font-weight:600;color:var(--z100);margin-bottom:8px}
+.plan.hi .plan-name{color:var(--z900)}
+.plan-desc{font-size:.875rem;color:var(--z500);margin-bottom:24px}
+.plan.hi .plan-desc{color:var(--z600)}
+.plan-price{font-size:2.25rem;font-weight:700;color:var(--z100);letter-spacing:-0.03em}
+.plan.hi .plan-price{color:var(--z900)}
+.plan-mo{font-size:.875rem;color:var(--z500)}
+.plan.hi .plan-mo{color:var(--z600)}
+.plan-price-row{margin-bottom:24px}
+.plan-feats{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:32px;flex:1}
+.pfeat{display:flex;align-items:flex-start;gap:12px;font-size:.875rem}
+.pfeat svg{width:20px;height:20px;stroke:var(--z400);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;margin-top:2px}
+.plan.hi .pfeat svg{stroke:var(--z900)}
+.pfeat-txt{color:var(--z400)}
+.plan.hi .pfeat-txt{color:var(--z700)}
+.plan-cta-btn{display:block;width:100%;padding:12px 24px;text-align:center;border-radius:9999px;font-weight:500;font-size:.875rem;transition:all .2s;margin-top:auto}
+.plan-cta-btn.dk{background:var(--z800);color:var(--z100)}
+.plan-cta-btn.dk:hover{background:var(--z700)}
+.plan-cta-btn.lt{background:var(--z900);color:var(--z100)}
+.plan-cta-btn.lt:hover{background:var(--z800)}
+
+/* CTA SECTION */
+#cta-band{padding:96px 24px}
+#cta-band .inner{max-width:768px;margin:0 auto;text-align:center}
+#cta-band h2{font-size:clamp(2rem,5vw,3rem);font-weight:700;color:var(--z100);margin-bottom:24px;letter-spacing:-0.02em;line-height:1.1}
+#cta-band p{font-size:1.125rem;color:var(--z500);margin-bottom:40px;line-height:1.7}
+.cta-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:16px}
+
+/* FOOTER */
+footer{padding:64px 24px;border-top:1px solid var(--z900)}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:48px}
+@media(min-width:768px){.foot-grid{grid-template-columns:1fr auto auto auto;gap:48px}}
+.foot-brand{grid-column:span 2}
+@media(min-width:768px){.foot-brand{grid-column:span 1}}
+.foot-logo{font-size:1.25rem;font-weight:600;color:var(--z100);margin-bottom:16px;display:block}
+.foot-tag{font-size:.875rem;color:var(--z500);max-width:240px;line-height:1.6}
+.foot-col-ttl{font-size:.875rem;font-weight:600;color:var(--z100);margin-bottom:16px}
+.foot-links{display:flex;flex-direction:column;gap:12px}
+.foot-link{font-size:.875rem;color:var(--z500);transition:color .2s}
+.foot-link:hover{color:var(--z300)}
+.foot-bottom{padding-top:32px;border-top:1px solid var(--z900);display:flex;flex-direction:column;align-items:center;gap:16px}
+@media(min-width:768px){.foot-bottom{flex-direction:row;justify-content:space-between}}
+.foot-copy{font-size:.875rem;color:var(--z600)}
+.socials{display:flex;align-items:center;gap:16px}
+.soc{color:var(--z500);transition:color .2s}
+.soc:hover{color:var(--z300)}
+.soc svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ANIMATIONS */
+@keyframes tup{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes lscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.hero-inner>*{animation:fadeUp .6s ease both}
+.hero-badge{animation-delay:.05s}.hero-h1{animation-delay:.1s}.hero-sub{animation-delay:.15s}
+.upload-zone{animation-delay:.2s}.hero-btns{animation-delay:.25s}
+.hero-note{animation-delay:.3s}.trust{animation-delay:.35s}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <a href="/" class="nav-logo">Convrix</a>
+    <div class="nav-links">
+      <a href="#how" class="nav-link">How It Works</a>
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#testimonials" class="nav-link">Testimonials</a>
+      <a href="#pricing" class="nav-link">Pricing</a>
+      <a href="#" class="nav-login">Login</a>
+      <a href="#pricing" class="nav-cta">Start Free Scan</a>
+    </div>
+    <button class="nav-hamburger" onclick="toggleNav()" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </nav>
+</header>
+<div class="mobile-menu" id="mNav">
+  <a href="#how" onclick="closeNav()">How It Works</a>
+  <a href="#features" onclick="closeNav()">Features</a>
+  <a href="#testimonials" onclick="closeNav()">Testimonials</a>
+  <a href="#pricing" onclick="closeNav()">Pricing</a>
+  <a href="#">Login</a>
+  <a href="#pricing" onclick="closeNav()">Start Free Scan</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <svg class="badge-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      AI-Powered Creative Intelligence
+    </div>
+    <h1 class="hero-h1">
+      <span class="l1">Stop Guessing.</span>
+      <span class="l2">Start Converting.</span>
+    </h1>
+    <p class="hero-sub">Upload your ads or AI UGC creatives and discover exactly what's hurting attention, engagement, and conversions — and how to fix it.</p>
+
+    <div class="upload-zone" id="uz" onclick="document.getElementById('fileIn').click()" ondragover="dov(event)" ondragleave="dlv(event)" ondrop="ddrop(event)">
+      <div class="upload-icon-box">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </div>
+      <p class="upload-ttl" id="uttl">Drag and drop your ad creative</p>
+      <p class="upload-sub-txt" id="usub">or click to browse files</p>
+      <div class="upload-types">
+        <span class="utype"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>Video</span>
+        <span class="utype"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Image</span>
+        <span class="utype"><svg viewBox="0 0 24 24"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-5.23a2 2 0 0 1 1.48 0l8 5.23A2 2 0 0 1 22 8.35z"/></svg>Reels</span>
+        <span class="utype"><svg viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>UGC</span>
+      </div>
+      <input type="file" id="fileIn" accept="video/*,image/*" onchange="fsel(this.files[0])"/>
+    </div>
+
+    <div class="hero-btns">
+      <a href="#" class="btn-main" onclick="document.getElementById('fileIn').click();return false">Scan My Ad</a>
+      <a href="#features" class="btn-ghost">View Example Report<svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+    <p class="hero-note">Supports TikTok ads, Meta creatives, AI UGC, Reels, and image ads.</p>
+
+    <div class="trust">
+      <div class="avatars">
+        <img class="av" src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200" alt=""/>
+        <img class="av" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200" alt=""/>
+        <img class="av" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=200&h=200&auto=format&fit=crop" alt=""/>
+        <img class="av" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200" alt=""/>
+        <img class="av" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200" alt=""/>
+      </div>
+      <div class="trust-div"></div>
+      <div>
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <span class="star-num">5.0</span>
+        </div>
+        <p class="trust-txt">Trusted by <strong>2,500+</strong> marketers, creators &amp; growth teams</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="section alt">
+  <div class="wrap-md">
+    <div class="sec-head">
+      <p class="sec-label">How It Works</p>
+      <h2 class="sec-title">From upload to insights in seconds</h2>
+      <p class="sec-sub">Three simple steps to unlock the hidden performance killers in your ads.</p>
+    </div>
+    <div class="steps">
+      <div class="step" data-d="0">
+        <div class="step-num">1</div>
+        <div class="step-ico"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+        <h3 class="step-ttl">Upload Your Ad</h3>
+        <p class="step-desc">Drop your video ad, image, TikTok creative, or AI UGC into Convrix.</p>
+      </div>
+      <div class="step" data-d="100">
+        <div class="step-num">2</div>
+        <div class="step-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <h3 class="step-ttl">AI Scans Everything</h3>
+        <p class="step-desc">Our AI analyzes hooks, pacing, visuals, messaging, CTA, and emotional triggers.</p>
+      </div>
+      <div class="step" data-d="200">
+        <div class="step-num">3</div>
+        <div class="step-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <h3 class="step-ttl">Get Actionable Fixes</h3>
+        <p class="step-desc">Receive a detailed report with specific fixes, rewrites, and viral concepts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-label">Features</p>
+      <h2 class="sec-title">Everything you need to dominate ads</h2>
+      <p class="sec-sub">Powerful AI analysis tools designed to transform underperforming ads into conversion machines.</p>
+    </div>
+    <div class="feats">
+      <div class="feat" data-d="0">
+        <div class="feat-ico"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h3 class="feat-ttl">Hook Analysis</h3>
+        <p class="feat-desc">Analyze the first 1-3 seconds of your ad to detect weak intros and generate stronger hooks.</p>
+        <div class="feat-pill"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span>Improve scroll-stopping power by 40%</span></div>
+      </div>
+      <div class="feat" data-d="80">
+        <div class="feat-ico"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3 class="feat-ttl">Attention Retention</h3>
+        <p class="feat-desc">Identify exactly where viewers lose attention and get suggestions for pattern interrupts.</p>
+        <div class="feat-pill"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span>Increase watch time by 25%</span></div>
+      </div>
+      <div class="feat" data-d="160">
+        <div class="feat-ico"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg></div>
+        <h3 class="feat-ttl">AI Rewrites</h3>
+        <p class="feat-desc">Get AI-generated hooks, scripts, and CTAs that are proven to convert better.</p>
+        <div class="feat-pill"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span>Save hours of creative iteration</span></div>
+      </div>
+      <div class="feat" data-d="0">
+        <div class="feat-ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3 class="feat-ttl">UGC Prompt Generator</h3>
+        <p class="feat-desc">Generate creator scripts, AI video prompts, and viral UGC concepts from your existing ads.</p>
+        <div class="feat-pill"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span>Scale content production 10x</span></div>
+      </div>
+      <div class="feat" data-d="80">
+        <div class="feat-ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3 class="feat-ttl">Competitor Analysis</h3>
+        <p class="feat-desc">Compare your ads against competitors to discover what they do better and how to outperform them.</p>
+        <div class="feat-pill"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span>Steal winning strategies ethically</span></div>
+      </div>
+      <div class="feat" data-d="160">
+        <div class="feat-ico"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <h3 class="feat-ttl">Emotional Trigger Analysis</h3>
+        <p class="feat-desc">Understand which emotions your ad triggers: curiosity, desire, trust, urgency, or relatability.</p>
+        <div class="feat-pill"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span>Connect deeper with your audience</span></div>
+      </div>
+    </div>
+
+    <!-- Report Preview -->
+    <div class="rp-section">
+      <div class="rp-head">
+        <p class="sec-label">Example Report Preview</p>
+        <h2 class="sec-title">See what Convrix reveals</h2>
+      </div>
+      <div class="rp-wrap">
+        <div class="rp-overlay"><a href="#pricing" class="rp-btn">View Full Example Report</a></div>
+        <div class="metrics">
+          <div class="metric"><p class="metric-lbl">Ad Score</p><p class="metric-val am">72/100</p></div>
+          <div class="metric"><p class="metric-lbl">Hook Score</p><p class="metric-val re">58/100</p></div>
+          <div class="metric"><p class="metric-lbl">Engagement</p><p class="metric-val em">81/100</p></div>
+          <div class="metric"><p class="metric-lbl">Conversion</p><p class="metric-val am">65/100</p></div>
+        </div>
+        <div class="rp-panels">
+          <div class="rp-panel">
+            <div class="rp-panel-head"><svg viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/></svg><span>Suggested Fixes</span></div>
+            <div class="rp-items">
+              <div class="rp-item"><div class="dot am"></div><span>Stronger opening hook needed</span></div>
+              <div class="rp-item"><div class="dot am"></div><span>CTA appears too late</span></div>
+              <div class="rp-item"><div class="dot am"></div><span>Missing emotional trigger</span></div>
+            </div>
+          </div>
+          <div class="rp-panel">
+            <div class="rp-panel-head"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg><span>AI Rewrites</span></div>
+            <div class="rp-items">
+              <div class="rp-item"><div class="dot em"></div><span>"Wait, I almost wasted $500..."</span></div>
+              <div class="rp-item"><div class="dot em"></div><span>"Nobody talks about this hack..."</span></div>
+              <div class="rp-item"><div class="dot em"></div><span>"Here's what I wish I knew..."</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="testi-badge">Testimonials</div>
+      <h2 class="sec-title">Real results from real marketers</h2>
+      <p class="sec-sub">See how Convrix is helping teams improve CTR, ROAS, and creative performance.</p>
+    </div>
+    <div class="testi-cols" id="tcols"></div>
+    <p class="testi-disc">Testimonials are based on real user feedback; names and identifying details have been changed to protect privacy.</p>
+    <div class="logo-row">
+      <p class="logo-row-lbl">Trusted by leading growth teams</p>
+      <div class="logo-scroll-outer"><div class="logo-scroll-inner" id="lscroll"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="section">
+  <div class="wrap-md">
+    <div class="sec-head">
+      <p class="sec-label">Pricing</p>
+      <h2 class="sec-title">Simple, transparent pricing</h2>
+      <p class="sec-sub">Start free. Upgrade when you're ready to scale your creative performance.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="plan" data-d="0">
+        <div class="plan-name">Free</div>
+        <p class="plan-desc">Perfect for testing Convrix.</p>
+        <div class="plan-price-row"><span class="plan-price">$0</span></div>
+        <ul class="plan-feats">
+          <li class="pfeat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="pfeat-txt">1 ad scan</span></li>
+          <li class="pfeat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="pfeat-txt">Basic hook analysis</span></li>
+          <li class="pfeat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="pfeat-txt">Basic performance report</span></li>
+          <li class="pfeat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="pfeat-txt">Limited insights</span></li>
+        </ul>
+        <a href="#" class="plan-cta-btn dk">Start Free</a>
+      </div>
+      <div class="plan hi" data-d="100">
+        <div class="plan-name">Starter</div>
+        <p class="plan-desc">Built for creators and marketers improving multiple creatives.</p>
+        <div class="plan-price-row"><span class="plan-price">$19.99</span><span class="plan-mo">/month</span></div>
+        <ul class="plan-feats">
+          <li class="pfeat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="pfeat-txt">Unlimited scans</span></li>
+          <li class="pfeat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="pfeat-txt">Hook analysis</span></li>
+          <li class="pfeat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="pfeat-txt">CTA optimization</span></li>
+          <li class="pfeat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="pfeat-txt">AI rewrites</span></li>
+          <li class="pfeat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="pfeat-txt">AI UGC prompts</span></li>
+          <li class="pfeat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="pfeat-txt">Export reports</span></li>
+          <li class="pfeat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="pfeat-txt">3 competitor comparisons monthly</span></li>
+        </ul>
+        <a href="#" class="plan-cta-btn lt">Get Starter</a>
+      </div>
+      <div class="plan" data-d="200">
+        <div class="plan-name">Pro</div>
+        <p class="plan-desc">Advanced creative intelligence for serious growth teams.</p>
+        <div class="plan-price-row"><span class="plan-price">$50</span><span class="plan-mo">/month</span></div>
+        <ul class="plan-feats">
+          <li class="pfeat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="pfeat-txt">Everything in Starter</span></li>
+          <li class="pfeat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="pfeat-txt">Unlimited competitor tracking</span></li>
+          <li class="pfeat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="pfeat-txt">Emotional trigger analysis</span></li>
+          <li class="pfeat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="pfeat-txt">Attention retention breakdowns</span></li>
+          <li class="pfeat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="pfeat-txt">Advanced rewrites</span></li>
+          <li class="pfeat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="pfeat-txt">Viral concept generation</span></li>
+          <li class="pfeat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="pfeat-txt">Team collaboration</span></li>
+          <li class="pfeat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="pfeat-txt">API access</span></li>
+        </ul>
+        <a href="#" class="plan-cta-btn dk">Upgrade to Pro</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta-band">
+  <div class="inner">
+    <h2>Find What's Killing Your Ads.</h2>
+    <p>Stop wasting ad spend on creatives that don't convert. Upload your first ad and get actionable insights in minutes.</p>
+    <div class="cta-btns">
+      <a href="#" class="btn-main" onclick="document.getElementById('fileIn').click();return false">Start Free Scan</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap-md">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/" class="foot-logo">Convrix</a>
+        <p class="foot-tag">AI-powered creative intelligence for ads that convert.</p>
+      </div>
+      <div>
+        <h4 class="foot-col-ttl">Product</h4>
+        <div class="foot-links">
+          <a href="#features" class="foot-link">Features</a>
+          <a href="#pricing" class="foot-link">Pricing</a>
+          <a href="#features" class="foot-link">Example Report</a>
+          <a href="#" class="foot-link">Hook Generator</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="foot-col-ttl">Company</h4>
+        <div class="foot-links">
+          <a href="#" class="foot-link">About</a>
+          <a href="#" class="foot-link">Blog</a>
+          <a href="#" class="foot-link">Careers</a>
+          <a href="#" class="foot-link">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="foot-col-ttl">Legal</h4>
+        <div class="foot-links">
+          <a href="#" class="foot-link">Privacy</a>
+          <a href="#" class="foot-link">Terms</a>
+          <a href="#" class="foot-link">Security</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p class="foot-copy">© <span id="yr"></span> Convrix. All rights reserved.</p>
+      <div class="socials">
+        <a href="#" class="soc" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+        <a href="#" class="soc" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+        <a href="#" class="soc" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+function toggleNav(){document.getElementById('mNav').classList.toggle('open')}
+function closeNav(){document.getElementById('mNav').classList.remove('open')}
+
+// Upload
+function dov(e){e.preventDefault();document.getElementById('uz').classList.add('drag')}
+function dlv(e){e.preventDefault();document.getElementById('uz').classList.remove('drag')}
+function ddrop(e){e.preventDefault();document.getElementById('uz').classList.remove('drag');const f=e.dataTransfer.files[0];if(f)fsel(f)}
+function fsel(f){if(!f)return;document.getElementById('uttl').textContent='✓ '+f.name;document.getElementById('usub').textContent='Ready — connect Gemini API in Vercel to activate';document.getElementById('uz').style.borderColor='var(--em4)';document.getElementById('uz').style.background='rgba(52,211,153,.05)'}
+
+// Reveal
+const rio=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){const d=parseInt(x.target.dataset.d)||0;setTimeout(()=>x.target.classList.add('on'),d);rio.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.step,.feat,.plan').forEach(el=>rio.observe(el));
+
+// Testimonials
+const T=[
+  {t:"Our CTR jumped 47% after implementing Convrix's hook suggestions. We stopped guessing and started converting.",i:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face",n:"Sarah M.",r:"Performance Marketer"},
+  {t:"Finally found what was killing our ROAS. The emotional trigger analysis revealed we were missing urgency completely.",i:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",n:"Marcus J.",r:"DTC Brand Owner"},
+  {t:"The AI rewrites are gold. One hook change from Convrix 3x'd our video completion rate overnight.",i:"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",n:"Emily R.",r:"UGC Creator"},
+  {t:"We used to test 20 creatives to find a winner. Now we optimize before launching. Testing costs dropped 60%.",i:"https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",n:"David P.",r:"Growth Lead"},
+  {t:"The competitor analysis feature is a game-changer. We discovered exactly why their hooks outperformed ours.",i:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face",n:"Aisha P.",r:"Creative Director"},
+  {t:"Better retention on every ad we've run through Convrix. The attention heatmaps are incredibly accurate.",i:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face",n:"James W.",r:"Paid Social Manager"},
+  {t:"Reduced wasted ad spend by $15K in the first month. Convrix catches the issues humans miss.",i:"https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&h=150&fit=crop&crop=face",n:"Lisa T.",r:"E-commerce Founder"},
+  {t:"The UGC prompt generator alone is worth the subscription. We generate viral concepts in minutes.",i:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&h=150&fit=crop&crop=face",n:"Michael B.",r:"Content Strategist"},
+  {t:"Our agency processes 50+ creatives weekly with Convrix. Client results have never been better.",i:"https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face",n:"Rachel K.",r:"Agency Owner"},
+];
+function mkTC(t){return`<div class="tcard"><p class="tcard-txt">"${t.t}"</p><div class="tcard-auth"><img class="tcard-av" src="${t.i}" alt="${t.n}" loading="lazy"/><div><div class="tcard-name">${t.n}</div><div class="tcard-role">${t.r}</div></div></div></div>`}
+const grps=[[0,1,2],[3,4,5],[6,7,8]];
+const dur=['','s19','s17'];
+const cls=['','md','lg'];
+grps.forEach((g,ci)=>{
+  const col=document.createElement('div');col.className='tcol '+cls[ci];
+  const tr=document.createElement('div');tr.className='ttrack '+dur[ci];
+  const html=g.map(i=>mkTC(T[i])).join('');
+  tr.innerHTML=html+html;col.appendChild(tr);
+  document.getElementById('tcols').appendChild(col);
+});
+
+// Logo scroll
+const logos=['TechCorp','MediaScale','GrowthX','AdVenture','CreativeAI','ScaleUp'];
+const ls=document.getElementById('lscroll');
+[...logos,...logos].forEach(l=>{const s=document.createElement('span');s.className='logo-item';s.textContent=l;ls.appendChild(s)});
+</script>
+</body>
+</html>
